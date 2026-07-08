@@ -1,0 +1,820 @@
+/* ============================================================
+   DANIEL OTT — PORTFOLIO
+   "Engineering Blueprint" design system
+   Plain CSS, no dependencies. Self-hosted fonts.
+
+   Themes : light "vellum" (default) / dark "blueprint"
+   Type   : Space Grotesk (display/body) + JetBrains Mono (annotations)
+   Rhythm : 8px spacing scale (--s1..--s7)
+   ============================================================ */
+
+/* ---------- Fonts (self-hosted, variable, latin subset) ---------- */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../assets/fonts/SpaceGrotesk-var.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/JetBrainsMono-var.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* vellum (light) */
+  --paper: #f7f5f0;
+  --paper-raised: #fdfcf9;
+  --ink: #1a2332;          /* body text — 13.9:1 on paper */
+  --ink-soft: #46536b;     /* secondary text — 7.2:1 on paper */
+  --accent: #17529e;       /* links & linework — 6.8:1 on paper */
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(23, 82, 158, 0.09);
+  --line: rgba(26, 35, 50, 0.35);
+  --line-faint: rgba(26, 35, 50, 0.14);
+  --grid: rgba(23, 82, 158, 0.05);
+  --grid-major: rgba(23, 82, 158, 0.09);
+  --scrim: rgba(10, 16, 26, 0.55);
+
+  /* semantic status & discipline colors (all pass 4.5:1 on both papers) */
+  --ok: #196b38;           /* completed */
+  --ok-soft: rgba(25, 107, 56, 0.10);
+  --progress: #854d0e;     /* in progress — amber */
+  --progress-soft: rgba(133, 77, 14, 0.12);
+  --award: #6d28d9;        /* awards & honors */
+  --award-soft: rgba(109, 40, 217, 0.10);
+  --sim: #6d28d9;          /* simulation / software */
+  --sim-soft: rgba(109, 40, 217, 0.10);
+  --make: #9a3412;         /* manufacturing */
+  --make-soft: rgba(154, 52, 18, 0.10);
+  --test: #115e59;         /* testing / validation */
+  --test-soft: rgba(17, 94, 89, 0.10);
+
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+  --font-body: "Space Grotesk", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+
+  /* 8px spacing rhythm */
+  --s1: 0.5rem;   /* 8  */
+  --s2: 1rem;     /* 16 */
+  --s3: 1.5rem;   /* 24 */
+  --s4: 2rem;     /* 32 */
+  --s5: 3rem;     /* 48 */
+  --s6: 4rem;     /* 64 */
+  --s7: 6rem;     /* 96 */
+
+  --measure: 66ch;
+  --page-max: 1120px;
+  --pad: clamp(1rem, 4vw, 2.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="dark"] {
+  --paper: #0d1b2e;
+  --paper-raised: #13233a;
+  --ink: #e2eaf6;          /* 13.4:1 on paper */
+  --ink-soft: #9db1cf;     /* 7.4:1 on paper */
+  --accent: #7cb5f5;       /* 7.5:1 on paper */
+  --accent-contrast: #081527;
+  --accent-soft: rgba(124, 181, 245, 0.12);
+  --line: rgba(226, 234, 246, 0.38);
+  --line-faint: rgba(226, 234, 246, 0.14);
+  --grid: rgba(124, 181, 245, 0.055);
+  --grid-major: rgba(124, 181, 245, 0.10);
+  --scrim: rgba(2, 6, 12, 0.72);
+
+  --ok: #6fdd97;
+  --ok-soft: rgba(111, 221, 151, 0.13);
+  --progress: #fbbf24;
+  --progress-soft: rgba(251, 191, 36, 0.13);
+  --award: #c4b5fd;
+  --award-soft: rgba(196, 181, 253, 0.13);
+  --sim: #c4b5fd;
+  --sim-soft: rgba(196, 181, 253, 0.13);
+  --make: #fdba74;
+  --make-soft: rgba(253, 186, 116, 0.13);
+  --test: #5eead4;
+  --test-soft: rgba(94, 234, 212, 0.13);
+}
+
+/* Follow system preference until the user explicitly toggles */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    --paper: #0d1b2e;
+    --paper-raised: #13233a;
+    --ink: #e2eaf6;
+    --ink-soft: #9db1cf;
+    --accent: #7cb5f5;
+    --accent-contrast: #081527;
+    --accent-soft: rgba(124, 181, 245, 0.12);
+    --line: rgba(226, 234, 246, 0.38);
+    --line-faint: rgba(226, 234, 246, 0.14);
+    --grid: rgba(124, 181, 245, 0.055);
+    --grid-major: rgba(124, 181, 245, 0.10);
+    --scrim: rgba(2, 6, 12, 0.72);
+
+    --ok: #6fdd97;
+    --ok-soft: rgba(111, 221, 151, 0.13);
+    --progress: #fbbf24;
+    --progress-soft: rgba(251, 191, 36, 0.13);
+    --award: #c4b5fd;
+    --award-soft: rgba(196, 181, 253, 0.13);
+    --sim: #c4b5fd;
+    --sim-soft: rgba(196, 181, 253, 0.13);
+    --make: #fdba74;
+    --make-soft: rgba(253, 186, 116, 0.13);
+    --test: #5eead4;
+    --test-soft: rgba(94, 234, 212, 0.13);
+  }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* grid paper: fine cells + a major line every 5 cells */
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, video, svg { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a, button, summary { touch-action: manipulation; }
+a:hover { text-decoration-thickness: 2px; }
+button { cursor: pointer; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+h1, h2, h3 { line-height: 1.12; margin: 0 0 0.55em; letter-spacing: -0.02em; font-weight: 600; }
+h1 { font-size: clamp(2.2rem, 5.5vw, 3.5rem); font-weight: 700; }
+h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
+h3 { font-size: 1.2rem; }
+
+p, ul, ol { max-width: var(--measure); }
+p { margin: 0 0 1em; }
+
+/* Standalone body-text blocks (a section with nothing beside the text) —
+   fill the full section width, matching the images/videos in the same
+   section, instead of capping at the reading measure. Not used on
+   two-column layouts (about-grid, hero-grid), where the text is already
+   positioned by the grid. */
+.prose, .prose p, .prose ul, .prose ol { max-width: 100%; }
+
+::selection { background: var(--accent); color: var(--accent-contrast); }
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+.wrap {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* Skip link (keyboard users) */
+.skip-link {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--accent); color: var(--accent-contrast);
+  padding: var(--s1) var(--s2); z-index: 300;
+  font-family: var(--font-mono); font-size: 0.8rem;
+}
+.skip-link:focus-visible { left: 0; }
+
+/* ---------- Header / nav ---------- */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  position: sticky; top: 0; z-index: 100;
+}
+
+.site-header .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--s2); min-height: 3.5rem; flex-wrap: wrap; padding-block: var(--s1);
+}
+
+.brand {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  white-space: nowrap;
+  padding-block: 0.35rem; /* comfortable touch target */
+}
+.brand b { color: var(--accent); font-weight: 700; }
+.brand:hover { color: var(--accent); }
+
+.site-nav { display: flex; align-items: center; gap: clamp(0.5rem, 2.5vw, 1.5rem); flex-wrap: wrap; }
+.site-nav a {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-soft);
+  padding: 0.6rem 0.15rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+.theme-toggle {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em;
+  background: none; border: 1px solid var(--line); color: var(--ink-soft);
+  padding: 0.55rem 0.8rem; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+.theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .theme-toggle .icon-sun { display: block; }
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .theme-toggle .icon-moon { display: none; }
+}
+
+/* ---------- Dimension-line section headings ---------- */
+.dim-heading {
+  display: flex; align-items: center; gap: var(--s2);
+  margin: 0 0 var(--s3);
+}
+.dim-heading .tick {
+  flex: 1; min-width: var(--s3); height: 9px; background: var(--line);
+}
+.dim-heading .tick.left {
+  clip-path: polygon(0 50%, 9px 0, 9px 44%, 100% 44%, 100% 56%, 9px 56%, 9px 100%);
+}
+.dim-heading .tick.right {
+  clip-path: polygon(100% 50%, calc(100% - 9px) 0, calc(100% - 9px) 44%, 0 44%, 0 56%, calc(100% - 9px) 56%, calc(100% - 9px) 100%);
+}
+.dim-heading .label {
+  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--accent); white-space: nowrap;
+  margin: 0;
+}
+/* Long labels must not force horizontal scroll on narrow screens */
+@media (max-width: 600px) {
+  .dim-heading { gap: var(--s1); }
+  .dim-heading .tick { min-width: var(--s1); }
+  .dim-heading .label {
+    white-space: normal; text-align: center;
+    font-size: 0.72rem; letter-spacing: 0.12em;
+  }
+}
+
+/* ---------- Hero ---------- */
+.hero { padding-block: clamp(var(--s3), 5vw, var(--s4)) clamp(var(--s1), 2.5vw, var(--s2)); }
+
+.hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(var(--s3), 5vw, var(--s6)); align-items: stretch;
+}
+@media (max-width: 767px) { .hero-grid { grid-template-columns: 1fr; } }
+
+.hero .kicker {
+  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 var(--s2);
+}
+.hero h1 { margin-bottom: 0.4em; }
+.hero .tagline {
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  color: var(--ink-soft); margin-top: var(--s2); font-weight: 400;
+}
+
+.hero-art svg { width: 100%; height: auto; overflow: visible; }
+.hero-art .draw {
+  fill: none; stroke: var(--accent); stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.hero-art .dashed { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 5 5; }
+.hero-art .dim { stroke: var(--ink-soft); stroke-width: 0.8; fill: none; }
+.hero-art text { font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.12em; fill: var(--ink-soft); }
+
+/* Portrait, framed like a mounted drawing: double border via offset outline.
+   The frame stretches to the height of the hero text column (align-items:
+   stretch on .hero-grid) and the photo is cropped to fill it. */
+.portrait {
+  max-width: 380px; margin: 0 auto; width: 100%;
+  display: flex; flex-direction: column;
+}
+.portrait-frame {
+  border: 1px solid var(--line);
+  outline: 1px solid var(--line-faint);
+  outline-offset: 7px;
+  background: var(--paper-raised);
+  padding: var(--s1);
+  flex: 1; min-height: 0;
+  position: relative; overflow: hidden;
+}
+.portrait-frame img {
+  position: absolute; inset: var(--s1);
+  width: calc(100% - 2 * var(--s1));
+  height: calc(100% - 2 * var(--s1));
+  object-fit: cover;
+  /* Crop controls — override per-image via inline style, e.g.
+     style="--portrait-x: 50%; --portrait-y: 15%; --portrait-zoom: 1.2"
+     x/y = which point of the PHOTO stays visible (0% = left/top edge,
+     50% = center, 100% = right/bottom edge); zoom = magnification ≥ 1. */
+  object-position: var(--portrait-x, 50%) var(--portrait-y, 0%);
+  transform: scale(var(--portrait-zoom, 1));
+  transform-origin: var(--portrait-x, 50%) var(--portrait-y, 0%);
+}
+.portrait figcaption { border-left-color: var(--ok); }
+/* Single-column layouts have no text column to match — give the frame its
+   own aspect ratio so the photo keeps a sensible height. */
+@media (max-width: 767px) {
+  .portrait-frame { aspect-ratio: 4 / 5; flex: none; }
+}
+
+/* About section: text beside the animated nose-cone drawing */
+.about-grid {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(var(--s3), 5vw, var(--s6)); align-items: center;
+}
+@media (max-width: 767px) { .about-grid { grid-template-columns: 1fr; } }
+
+/* Draw-on-reveal: the observer in main.js adds .is-visible when scrolled
+   into view. Animation states are gated on html.js so the art stays
+   visible if JavaScript is unavailable. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-art .draw { stroke-dasharray: 1400; stroke-dashoffset: 1400; }
+  .js .hero-art .dim, .js .hero-art text, .js .hero-art .dashed { opacity: 0; }
+  .hero-art.is-visible .draw {
+    animation: drawline 2.2s var(--ease-out) forwards 0.15s;
+  }
+  .hero-art.is-visible .dim, .hero-art.is-visible text, .hero-art.is-visible .dashed {
+    animation: fadein 0.8s ease forwards 1.6s;
+  }
+  @keyframes drawline { to { stroke-dashoffset: 0; } }
+  @keyframes fadein { to { opacity: 1; } }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px;
+  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em;
+  text-transform: uppercase; text-decoration: none;
+  border: 1px solid var(--accent); color: var(--accent); background: none;
+  padding: 0.6rem 1.4rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.btn:hover { background: var(--accent); color: var(--accent-contrast); }
+.btn.solid { background: var(--accent); color: var(--accent-contrast); }
+.btn.solid:hover { filter: brightness(1.12); }
+.btn-row { display: flex; gap: var(--s2); flex-wrap: wrap; margin-top: var(--s3); }
+
+/* ---------- Sections ---------- */
+section { padding-block: clamp(var(--s1), 2.5vw, var(--s2)); }
+section > .wrap > p:last-child { margin-bottom: 0; }
+
+/* ---------- Project cards (drawing sheets) ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--s3);
+}
+.project-grid .card-featured { grid-column: 1 / -1; }
+
+.card {
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+  text-decoration: none; color: var(--ink);
+  display: flex; flex-direction: column;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+.card:hover, .card:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(8, 15, 28, 0.10);
+}
+.card:hover .card-title, .card:focus-visible .card-title { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .card, .card:hover { transform: none; }
+}
+
+/* Under-construction card: not yet clickable (no real page to send visitors
+   to), styled to match the .wip-banner language used on in-progress project
+   pages — dashed amber border, diagonal stripe fill, no hover lift. */
+.card.wip {
+  cursor: default;
+  border-style: dashed;
+  border-color: var(--progress);
+  background:
+    repeating-linear-gradient(-45deg, transparent, transparent 14px, var(--progress-soft) 14px, var(--progress-soft) 28px),
+    var(--paper-raised);
+}
+.card.wip:hover, .card.wip:focus-visible {
+  border-color: var(--progress);
+  transform: none;
+  box-shadow: none;
+}
+.card.wip:hover .card-title, .card.wip:focus-visible .card-title { color: var(--ink); }
+.card.wip .card-media { opacity: 0.7; }
+
+.card-media { border-bottom: 1px solid var(--line-faint); }
+.card-media .media-pending { border: none; min-height: 0; }
+
+.card-body { padding: var(--s2) var(--s3) var(--s3); flex: 1; display: flex; flex-direction: column; gap: var(--s1); }
+.card-title { font-size: 1.3rem; font-weight: 700; margin: 0; transition: color 0.2s ease; }
+.card-featured .card-title { font-size: clamp(1.5rem, 3vw, 1.9rem); }
+.card-desc { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
+
+/* corner meta row, like a drawing sheet number */
+.card-meta {
+  display: flex; justify-content: space-between; align-items: baseline; gap: var(--s1);
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-soft);
+}
+.card-meta .prj { color: var(--accent); font-weight: 700; }
+
+/* Status badges: amber = in progress (default), green = complete, purple = award */
+.status-badge {
+  display: inline-block;
+  font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em;
+  text-transform: uppercase; font-weight: 700;
+  border: 1px solid currentColor; padding: 0.2rem 0.5rem;
+  color: var(--progress); background: var(--progress-soft);
+}
+.status-badge.ok { color: var(--ok); background: var(--ok-soft); }
+.status-badge.award { color: var(--award); background: var(--award-soft); }
+
+/* Discipline tags for project headers:
+   blue (default) = design/CAD · purple .sim = simulation/software
+   orange .make = manufacturing · teal .test = testing/validation */
+.tags { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s2); }
+.tag {
+  font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.12em;
+  text-transform: uppercase; font-weight: 500;
+  border: 1px solid currentColor; padding: 0.25rem 0.6rem;
+  color: var(--accent); background: var(--accent-soft);
+}
+.tag.sim  { color: var(--sim);  background: var(--sim-soft); }
+.tag.make { color: var(--make); background: var(--make-soft); }
+.tag.test { color: var(--test); background: var(--test-soft); }
+
+/* ---------- Figures & media ---------- */
+figure { margin: var(--s4) 0; }
+
+figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-soft);
+  border-left: 2px solid var(--accent);
+  padding-left: 0.75rem; margin-top: 0.75rem;
+  line-height: 1.55;
+  max-width: var(--measure);
+}
+
+.media-frame {
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+  overflow: hidden; /* contain zoomed media inside the frame */
+}
+.media-frame img, .media-frame video { width: 100%; }
+
+/* Crop dials — every image/video in a media frame or project card accepts
+   the same controls as the hero portrait. Set them inline, e.g.
+     style="--crop-y: 30%; --crop-zoom: 1.2"
+   --crop-x     0% = left  … 50% = center … 100% = right
+   --crop-y     0% = top   … 50% = center … 100% = bottom
+   --crop-zoom  1 = no zoom, 1.3 = 30% zoomed in (crops evenly around x/y)
+   Defaults are centered with no zoom, so untouched media is unaffected.
+   x/y only have travel when the media overflows its box — give the element
+   an aspect ratio (class="ar-16x9" or inline aspect-ratio) or a zoom > 1.
+   Note: prefer x/y over zoom on videos with visible controls; scaling
+   enlarges the control bar too. */
+.media-frame img, .media-frame video,
+.card-media img, .card-media video {
+  object-fit: cover;
+  object-position: var(--crop-x, 50%) var(--crop-y, 50%);
+  transform: scale(var(--crop-zoom, 1));
+  transform-origin: var(--crop-x, 50%) var(--crop-y, 50%);
+}
+.card-media { overflow: hidden; }
+
+/* Placeholder frames for media not yet supplied */
+.media-pending {
+  border: 1px dashed var(--line);
+  background:
+    repeating-linear-gradient(45deg, transparent, transparent 14px, var(--accent-soft) 14px, var(--accent-soft) 15px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--s1); text-align: center;
+  min-height: 200px; padding: var(--s3);
+  color: var(--ink-soft);
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.media-pending::before {
+  content: "figure pending";
+  color: var(--accent); font-size: 0.76rem; letter-spacing: 0.24em; font-weight: 700;
+}
+.media-pending[data-kind]::after { content: attr(data-kind); opacity: 0.8; }
+
+/* aspect-ratio helpers (reserve space → no layout shift when media lands) */
+.ar-16x9 { aspect-ratio: 16 / 9; min-height: 0; }
+.ar-4x3  { aspect-ratio: 4 / 3;  min-height: 0; }
+.ar-1x1  { aspect-ratio: 1 / 1;  min-height: 0; }
+.ar-4x5  { aspect-ratio: 4 / 5;  min-height: 0; } /* portrait photo */
+.ar-sheet { aspect-ratio: 17 / 22; min-height: 0; } /* portrait document */
+
+/* multi-up media layout */
+.media-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--s3); align-items: start;
+  margin: var(--s4) 0;
+}
+.media-row figure { margin: 0; }
+
+/* Square collage photos (1:1 contact-sheet style images): fill the same
+   width as the body text (.prose) and other full-width media in the
+   section. Not applied inside .media-row — those already sit in a
+   constrained grid column. Click to enlarge via the .zoomable lightbox. */
+figure.collage {
+  max-width: 100%;
+  margin-inline: auto;
+}
+figure.collage .media-frame { aspect-ratio: 1 / 1; }
+figure.collage img { aspect-ratio: 1 / 1; object-fit: cover; }
+
+/* Document link rows (PDFs, external) */
+.doc-link {
+  display: flex; align-items: center; gap: var(--s2);
+  border: 1px solid var(--line); background: var(--paper-raised);
+  padding: var(--s2) var(--s3); text-decoration: none; color: var(--ink);
+  margin: var(--s1) 0; min-height: 44px;
+  transition: border-color 0.2s ease;
+}
+.doc-link:hover { border-color: var(--accent); }
+.doc-link:hover .doc-title { color: var(--accent); }
+.doc-link .doc-icon {
+  font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; font-weight: 700;
+  border: 1px solid var(--accent); color: var(--accent);
+  padding: 0.45rem 0.55rem; white-space: nowrap; flex-shrink: 0;
+}
+.doc-link .doc-title { font-weight: 600; font-size: 0.98rem; transition: color 0.2s ease; }
+.doc-link .doc-meta {
+  font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-soft); margin-top: 0.15rem;
+}
+.doc-link.pending { border-style: dashed; pointer-events: none; }
+.doc-link.pending .doc-icon { border-style: dashed; }
+
+/* PDF page preview: horizontal scroll-snap filmstrip below a doc-link.
+   Pages are pre-rendered WebP images (see README) — click to enlarge. */
+.pdf-preview {
+  display: flex; gap: var(--s2);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+  padding: var(--s2);
+  margin: 0 0 var(--s3);
+}
+.pdf-preview figure {
+  margin: 0; flex: 0 0 auto;
+  width: min(460px, 84%);
+  scroll-snap-align: start;
+}
+.pdf-preview img { border: 1px solid var(--line-faint); width: 100%; }
+.pdf-preview figcaption {
+  border-left: none; padding-left: 0; margin-top: 0.45rem;
+  font-size: 0.62rem; text-align: right;
+}
+
+/* Slide-style previews (native 16:9 content, e.g. a presentation export):
+   force each page into a 16:9 box that it fills exactly edge to edge,
+   rather than relying on the image's raw pixel dimensions. Each slide gets
+   a wide slot (near full section width) instead of the usual small
+   filmstrip thumbnail, since a 16:9 slide reads best shown large. */
+.pdf-preview.slides img { aspect-ratio: 16 / 9; object-fit: cover; }
+.pdf-preview.slides figure { width: min(800px, 92%); }
+
+/* Short-document preview (1-3 pages, e.g. a poster or a one-sheet
+   drawing): no filmstrip scrolling — pages fill the full section width,
+   wrapping into a grid instead of a horizontal-scroll strip. With one
+   page that's just a full-width image; with two or three, each page
+   takes an equal share of the row. */
+.pdf-preview.fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  overflow-x: visible;
+}
+.pdf-preview.fit figure { width: 100%; }
+
+/* Card media: fill the slot 16:9; video playback on hover is in main.js */
+.card-media video, .card-media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* ---------- Project page scaffolding ---------- */
+.project-header { padding-block: clamp(var(--s2), 3vw, var(--s3)) var(--s1); }
+
+.project-meta {
+  display: flex; flex-wrap: wrap; gap: 0.4rem var(--s3);
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-soft);
+  margin-bottom: var(--s2);
+}
+.project-meta .prj { color: var(--accent); font-weight: 700; }
+
+.project-header .lede {
+  font-size: clamp(1.05rem, 2vw, 1.22rem); color: var(--ink-soft); max-width: var(--measure);
+}
+
+.step-num {
+  font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.16em;
+  color: var(--accent); text-transform: uppercase; font-weight: 700;
+  display: block; margin-bottom: var(--s1);
+}
+
+/* callout box for key results — .ok (green) for results, .award (purple) for honors */
+.callout {
+  border: 1px solid var(--accent);
+  border-left-width: 4px;
+  background: var(--accent-soft);
+  padding: var(--s2) var(--s3);
+  max-width: 100%;
+  margin: var(--s3) 0;
+}
+.callout .mono { color: var(--accent); display: block; margin-bottom: 0.35rem; font-weight: 700; }
+.callout p { margin: 0; max-width: 100%; }
+.callout.ok { border-color: var(--ok); background: var(--ok-soft); }
+.callout.ok .mono { color: var(--ok); }
+.callout.award { border-color: var(--award); background: var(--award-soft); }
+.callout.award .mono { color: var(--award); }
+.callout.progress { border-color: var(--progress); background: var(--progress-soft); }
+.callout.progress .mono { color: var(--progress); }
+
+/* spec table (small enumerable facts) */
+.spec-table {
+  border-collapse: collapse; width: 100%; max-width: 100%;
+  font-size: 0.95rem; margin: var(--s3) 0;
+}
+.spec-table th, .spec-table td {
+  border: 1px solid var(--line-faint); padding: 0.55rem 0.9rem; text-align: left;
+  vertical-align: top;
+}
+.spec-table th {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-soft); font-weight: 500;
+  white-space: nowrap;
+}
+
+/* prev / next project nav */
+.project-nav {
+  display: flex; justify-content: space-between; gap: var(--s2);
+  border-top: 1px solid var(--line);
+  padding-block: var(--s3); margin-top: var(--s4);
+}
+.project-nav a {
+  text-decoration: none; color: var(--ink); max-width: 46%;
+  padding-block: var(--s1);
+}
+.project-nav a:hover .pn-title { color: var(--accent); }
+.project-nav .pn-dir {
+  font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-soft); display: block; margin-bottom: 0.25rem;
+}
+.project-nav .pn-title { font-weight: 600; transition: color 0.2s ease; }
+.project-nav .next { text-align: right; margin-left: auto; }
+
+/* ---------- Press strip ---------- */
+.press-list {
+  display: grid; gap: var(--s2);
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+.press-item {
+  border: 1px solid var(--line); background: var(--paper-raised);
+  padding: var(--s2) var(--s3); text-decoration: none; color: var(--ink);
+  transition: border-color 0.2s ease;
+}
+.press-item:hover { border-color: var(--accent); }
+.press-item .src {
+  font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--accent); font-weight: 700;
+  display: block; margin-bottom: 0.35rem;
+}
+.press-item .what { font-size: 0.92rem; color: var(--ink-soft); }
+.press-item.pending { border-style: dashed; pointer-events: none; }
+.press-item.pending .src { color: var(--ink-soft); }
+
+/* Under-construction banner for early-stage project pages */
+.wip-banner {
+  border: 1px dashed var(--progress);
+  background:
+    repeating-linear-gradient(-45deg, transparent, transparent 14px, var(--progress-soft) 14px, var(--progress-soft) 28px);
+  padding: var(--s2) var(--s3);
+  margin: var(--s3) 0;
+  max-width: 100%;
+  font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--progress); font-weight: 700;
+}
+
+/* ---------- Title-block footer (the signature) ---------- */
+.titleblock {
+  border-top: 2px solid var(--ink);
+  margin-top: clamp(var(--s2), 3vw, var(--s3));
+  background: var(--paper-raised);
+}
+.titleblock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+}
+.tb-cell {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 0.8rem 1rem 0.9rem;
+  min-width: 0;
+}
+.tb-cell:last-child { border-right: none; }
+@media (max-width: 767px) { .tb-cell { border-right: none; } }
+.tb-label {
+  font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--ink-soft);
+  display: block; margin-bottom: 0.3rem;
+}
+.tb-value {
+  font-family: var(--font-mono); font-size: 0.82rem; letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+}
+.tb-value a {
+  color: var(--ink); text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.tb-value a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.tb-links { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+
+.tb-bottom {
+  display: flex; justify-content: space-between; gap: var(--s2); flex-wrap: wrap;
+  font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-soft);
+  padding: 0.8rem 0;
+}
+
+/* ---------- Reveal on scroll (gated on html.js — no-JS keeps content visible) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 1000;
+  background: var(--scrim);
+  display: none; align-items: center; justify-content: center;
+  padding: 4vh 4vw; cursor: zoom-out;
+  border: none; margin: 0; width: 100%; height: 100%;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 100%; max-height: 100%; width: auto; height: auto;
+  box-shadow: 0 12px 60px rgba(0, 0, 0, 0.55);
+}
+.lightbox-close {
+  position: absolute; top: var(--s2); right: var(--s3);
+  background: none; border: none; color: #fff;
+  font-family: var(--font-mono); font-size: 1.6rem; line-height: 1;
+  padding: var(--s1) var(--s2); min-width: 44px; min-height: 44px;
+}
+.zoomable { cursor: zoom-in; }
+
+/* ---------- Print ---------- */
+@media print {
+  .site-header, .theme-toggle, .project-nav, .skip-link, .lightbox { display: none; }
+  body { background: #fff; color: #000; }
+}

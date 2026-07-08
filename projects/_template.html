@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     NEW PROJECT TEMPLATE
+     How to add a project:
+       1. Copy this file to projects/your-project-name.html
+       2. Search for "PRJ-0XX" and replace with the next number
+       3. Fill in every [BRACKETED] value below
+       4. Add a card to the #projects grid in index.html
+       5. Update the prev/next links on the neighboring project pages
+       6. Update "Sheet X of Y" in every page's footer (total = pages + 1)
+     Building blocks you can copy from other pages:
+       - <div class="reveal prose">  → standalone body text with nothing
+         beside it — centers the text column instead of hugging the left
+         edge. Skip "prose" only when the text sits in a two-column grid
+         (about-grid, hero-grid) or a media-row, where the grid/flex layout
+         already positions it.
+       - <figure> with .media-frame  → image or video
+       - <figure class="collage">    → standalone square/collage image — caps
+         the width instead of stretching a 1:1 photo to the full section
+         width. Skip it for images already inside a .media-row.
+       - <div class="media-row">     → two figures side by side
+       - <a class="doc-link">        → PDF / document row
+     SECURITY — before adding any new media: raw uploads go in
+     assets/img/heavy/ (gitignored, never committed). Re-encode videos with
+     `-map_metadata -1` to strip phone GPS/location tags. Save images via
+     Pillow/WebP (not a raw copy) so EXIF doesn't carry over. Scrub PDF
+     metadata with `doc.set_metadata({}); doc.del_xml_metadata()` before
+     saving. Full recipe in README.md → "Security checklist before adding
+     new media".
+       - <div class="callout">       → highlighted box (blue); add class
+         "ok" for a green result, "award" for a purple honor
+       - <table class="spec-table">  → short spec/fact table
+       - .press-list / .press-item   → external link cards
+     Color system:
+       - status badges: <span class="status-badge">In progress</span> (amber)
+         · class "ok" = Complete (green) · class "award" = honors (purple)
+       - discipline tags (in .tags row): .tag = design/CAD (blue)
+         · .tag.sim = simulation/software (purple)
+         · .tag.make = manufacturing (orange)
+         · .tag.test = testing/validation (teal)
+     ============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[PROJECT TITLE] — Daniel Ott</title>
+  <meta name="description" content="[One-sentence project description for search engines.]">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 8 L28 16 L4 24 Z' fill='none' stroke='%231e5aa8' stroke-width='2'/%3E%3C/svg%3E">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1b2e" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><b>OTT</b>&nbsp;/ PROJECT PORTFOLIO</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html#projects" aria-current="page">Projects</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#press">Press</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+          <span>Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <header class="project-header">
+      <div class="wrap">
+        <div class="project-meta">
+          <span class="prj">PRJ-0XX</span>
+          <span>[YEAR]</span>
+          <span>Rev A</span>
+          <span class="status-badge">In progress</span>
+          <!-- or: <span class="status-badge ok">Complete</span>
+               and honors: <span class="status-badge award">[Award name]</span> -->
+        </div>
+        <h1>[Project Title]</h1>
+        <p class="lede">[Two to four sentences: what it is, why it matters, and the headline result.]</p>
+        <div class="tags" aria-label="Disciplines">
+          <span class="tag">[CAD tool]</span>
+          <span class="tag sim">[Simulation/software]</span>
+          <span class="tag make">[Manufacturing]</span>
+          <span class="tag test">[Testing]</span>
+        </div>
+      </div>
+    </header>
+
+    <section aria-labelledby="s1">
+      <div class="wrap">
+        <div class="dim-heading">
+          <span class="tick left" aria-hidden="true"></span>
+          <h2 class="label" id="s1">1 &mdash; [Section Title]</h2>
+          <span class="tick right" aria-hidden="true"></span>
+        </div>
+        <div class="reveal prose">
+          <p>[Narrative text.]</p>
+        </div>
+        <figure class="reveal">
+          <!-- Replace the placeholder with real media:
+          <div class="media-frame">
+            <img class="zoomable" src="../assets/img/[project]/[image].webp"
+                 alt="[Describe the image]" width="1600" height="900" loading="lazy">
+          </div>
+          Every img/video in a media-frame or card accepts crop dials, set
+          inline like: style="--crop-y: 30%; --crop-x: 50%; --crop-zoom: 1.2"
+          (y: 0% top…100% bottom · x: 0% left…100% right · zoom: 1 = none).
+          x/y need the media to overflow its box — give it an aspect ratio
+          (class="ar-16x9" or style="aspect-ratio: 16 / 9") or zoom > 1.
+          -->
+          <div class="media-pending ar-16x9" data-kind="[image | video] &middot; [description]"></div>
+          <figcaption>Fig 1.0 &mdash; [Caption in the drawing style.]</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <nav class="project-nav" aria-label="Project navigation">
+        <a href="[previous-project].html">
+          <span class="pn-dir">&larr; Previous</span>
+          <span class="pn-title">[Previous Project]</span>
+        </a>
+        <a href="[next-project].html" class="next">
+          <span class="pn-dir">Next &rarr;</span>
+          <span class="pn-title">[Next Project]</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer id="contact" class="titleblock">
+    <div class="wrap">
+      <div class="titleblock-grid">
+        <div class="tb-cell">
+          <span class="tb-label">Drawn by</span>
+          <span class="tb-value">DANIEL OTT</span>
+        </div>
+        <div class="tb-cell">
+          <span class="tb-label">Project</span>
+          <span class="tb-value">PRJ-0XX &middot; [PROJECT TITLE]</span>
+        </div>
+        <div class="tb-cell">
+          <span class="tb-label">Contact</span>
+          <span class="tb-value">
+            <a href="mailto:dott@caltech.edu">DOTT@CALTECH.EDU</a>
+          </span>
+        </div>
+        <div class="tb-cell">
+          <span class="tb-label">Links</span>
+          <span class="tb-value tb-links">
+            <a href="https://www.linkedin.com/in/daniel-ott-aerospace" rel="me noopener" target="_blank">LINKEDIN</a>
+          </span>
+        </div>
+      </div>
+      <div class="tb-bottom">
+        <span>Scale 1:1 &middot; Units SI</span>
+        <span>Rev A &middot; Sheet [X] of [Y]</span>
+        <span>&copy; 2026 Daniel Ott</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

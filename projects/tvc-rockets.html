@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thrust Vector Control Rockets — Daniel Ott</title>
+  <meta name="description" content="A gimbaled thrust vector control system for model rockets: two design iterations, a custom ignition system, and a successful static firing on a homemade test stand.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 8 L28 16 L4 24 Z' fill='none' stroke='%231e5aa8' stroke-width='2'/%3E%3C/svg%3E">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1b2e" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Thrust Vector Control Rockets — Daniel Ott">
+  <meta property="og:description" content="A gimbaled thrust vector control system for model rockets: two design iterations, a custom ignition system, and a successful static firing on a homemade test stand.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dannyott.github.io/projects/tvc-rockets.html">
+  <meta property="og:image" content="https://dannyott.github.io/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><b>OTT</b>&nbsp;/ PROJECT PORTFOLIO</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html#projects" aria-current="page">Projects</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#press">Press</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+          <span>Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <header class="project-header">
+      <div class="wrap">
+        <div class="project-meta">
+          <span class="prj">PRJ-003</span>
+          <span>2024</span>
+          <span>Rev B</span>
+          <span class="status-badge ok">Complete</span>
+        </div>
+        <h1>Thrust Vector Control Rockets</h1>
+        <p class="lede">Fins steer a rocket passively while thrust vector control steers it on purpose. I designed and built a gimbaled motor mount that points a model rocket motor in real time, along with the electronics, software, ignition system, and test stand needed to fire it. Everything here was designed, built, and tested in my backyard shop.</p>
+        <div class="tags" aria-label="Disciplines">
+          <span class="tag">Fusion 360</span>
+          <span class="tag sim">Embedded Control</span>
+          <span class="tag make">3D Printing</span>
+          <span class="tag test">Static Fire Testing</span>
+        </div>
+      </div>
+    </header>
+
+    <section aria-label="First firing">
+      <div class="wrap">
+        <figure class="reveal">
+          <div class="media-frame">
+            <!-- Vertical phone source cropped to 16:9 in CSS; tune --crop-y
+                 (0% = top of frame, 100% = bottom) to pick the visible slice -->
+            <video controls preload="none" width="608" height="1080"
+                   style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; --crop-y: 30%;"
+                   poster="../assets/img/tvc/first-firing-poster.webp">
+              <source src="../assets/video/tvc/first-firing.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>Fig 1.0 &mdash; First successful firing of the TVC system on a Class D motor. The gimbal stopped partway through the burn, but the overall setup performed as intended.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="s1">
+      <div class="wrap">
+        <div class="dim-heading">
+          <span class="tick left" aria-hidden="true"></span>
+          <h2 class="label" id="s1">1 &mdash; Iteration One</h2>
+          <span class="tick right" aria-hidden="true"></span>
+        </div>
+        <div class="reveal prose">
+          <p>The first system came together from what I had: an Arduino Nano pushing thousands of position updates per second to hobby servos, a 3D printed two-axis gimbal around a Class D motor, and a test stand built from scrap 2x4s and an old pallet. Before any motor ever lit, I proved the whole chain &mdash; electronics, mechanics, and software &mdash; by commanding the gimbal through a full-range circular sweep to measure part deflection, servo jitter, and range of motion.</p>
+        </div>
+        <div class="media-row reveal">
+          <figure>
+            <div class="media-frame">
+              <img class="zoomable" src="../assets/img/tvc/iteration-one.webp"
+                   alt="Collage of the iteration-one TVC setup: motor assembly, Arduino Nano controller, the test stand build, and the system firing"
+                   width="900" height="900" loading="lazy">
+            </div>
+            <figcaption>Fig 1.1 &mdash; The full iteration-one setup: motor assembly, Arduino Nano controller, the scrap-wood test stand mid-build, and the system firing in all its glory.</figcaption>
+          </figure>
+          <figure>
+            <div class="media-frame">
+              <video controls preload="none" width="1280" height="720"
+                     poster="../assets/img/tvc/system-functioning-poster.webp">
+                <source src="../assets/video/tvc/system-functioning.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption>Fig 1.2 &mdash; First time the entire system worked together: a circular sweep to test deflection, jitter, and range of motion.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="s2">
+      <div class="wrap">
+        <div class="dim-heading">
+          <span class="tick left" aria-hidden="true"></span>
+          <h2 class="label" id="s2">2 &mdash; Custom Ignition System</h2>
+          <span class="tick right" aria-hidden="true"></span>
+        </div>
+        <div class="reveal prose">
+          <p>Commercial ignition systems were expensive, so I built my own: a microcontroller driving a 24&nbsp;V relay, powered by a ~19&nbsp;V FPV drone battery, with computer connectivity through an Arduino Nano and fully independent operation from its onboard battery. Practical, safe, and reliable &mdash; and proven in a fuse-only ignition test a week before the first firing.</p>
+        </div>
+        <figure class="reveal">
+          <!-- Portrait source (phone recorded vertically), cropped to 3:4
+               so it reads a little wider than its native ~9:16 without
+               losing the electronics. Tune --crop-y to shift the visible
+               slice (0% = top of frame, 100% = bottom). -->
+          <div class="media-frame" style="max-width: 520px; margin-inline: auto;">
+            <video controls preload="none" width="720" height="1280"
+                   style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; --crop-y: 0%;"
+                   poster="../assets/img/tvc/fuse-ignition-poster.webp">
+              <source src="../assets/video/tvc/fuse-ignition-test.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>Fig 2.0 &mdash; Fuse ignition test (no motor) on the custom-built ignition stand.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="s3">
+      <div class="wrap">
+        <div class="dim-heading">
+          <span class="tick left" aria-hidden="true"></span>
+          <h2 class="label" id="s3">3 &mdash; Iteration Two</h2>
+          <span class="tick right" aria-hidden="true"></span>
+        </div>
+        <div class="reveal prose">
+          <p>Iteration two had a single goal: rigidity. I replaced the old servos with far better (still affordable) motors and redesigned the mechanism in Fusion 360, strengthening nearly every part of the assembly for a more accurate, jitter-free gimbal.</p>
+          <p>On the side, I characterized a BLDC motor on a thrust stand to see if it could stand in for rocket motors during testing and save money on propellant. Spoiler: it was not even close.</p>
+        </div>
+        <figure class="reveal collage">
+          <div class="media-frame">
+            <img class="zoomable" src="../assets/img/tvc/iteration-two.webp"
+                 alt="Collage of iteration-two hardware, the Fusion 360 CAD model, and the BLDC thrust-stand experiment"
+                 width="900" height="900" loading="lazy">
+          </div>
+          <figcaption>Fig 3.0 &mdash; Iteration two hardware, the complete Fusion 360 CAD model, and the BLDC thrust-stand experiment.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <nav class="project-nav" aria-label="Project navigation">
+        <a href="ncd-technologies.html">
+          <span class="pn-dir">&larr; Previous</span>
+          <span class="pn-title">NCD Technologies</span>
+        </a>
+        <a href="high-speed-3d-printing.html" class="next">
+          <span class="pn-dir">Next &rarr;</span>
+          <span class="pn-title">High-Speed 3D Printing</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer id="contact" class="titleblock">
+    <div class="wrap">
+      <div class="titleblock-grid">
+        <div class="tb-cell">
+          <span class="tb-label">Drawn by</span>
+          <span class="tb-value">DANIEL OTT</span>
+        </div>
+        <div class="tb-cell">
+          <span class="tb-label">Project</span>
+          <span class="tb-value">PRJ-003 &middot; TVC ROCKETS</span>
+        </div>
+        <div class="tb-cell">
+          <span class="tb-label">Contact</span>
+          <span class="tb-value">
+            <a href="mailto:dott@caltech.edu">DOTT@CALTECH.EDU</a>
+          </span>
+        </div>
+        <div class="tb-cell">
+          <span class="tb-label">Links</span>
+          <span class="tb-value tb-links">
+            <a href="https://www.linkedin.com/in/daniel-ott-aerospace" rel="me noopener" target="_blank">LINKEDIN</a>
+          </span>
+        </div>
+      </div>
+      <div class="tb-bottom">
+        <span>Scale 1:1 &middot; Units SI</span>
+        <span>Rev A &middot; Sheet 4 of 8</span>
+        <span>&copy; 2026 Daniel Ott</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

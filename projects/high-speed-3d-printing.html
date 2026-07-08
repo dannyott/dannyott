@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>High-Speed 3D Printing — Daniel Ott</title>
+  <meta name="description" content="A custom-built FDM 3D printing test platform for chasing the limits of print speed — motion system, extrusion, and tuning experiments in pursuit of fast, high-quality parts.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 8 L28 16 L4 24 Z' fill='none' stroke='%231e5aa8' stroke-width='2'/%3E%3C/svg%3E">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1b2e" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="High-Speed 3D Printing — Daniel Ott">
+  <meta property="og:description" content="A custom-built FDM 3D printing test platform for chasing the limits of print speed — motion system, extrusion, and tuning experiments in pursuit of fast, high-quality parts.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dannyott.github.io/projects/high-speed-3d-printing.html">
+  <meta property="og:image" content="https://dannyott.github.io/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><b>OTT</b>&nbsp;/ PROJECT PORTFOLIO</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html#projects" aria-current="page">Projects</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#press">Press</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+          <span>Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <header class="project-header">
+      <div class="wrap">
+        <div class="project-meta">
+          <span class="prj">PRJ-004</span>
+          <span>2025</span>
+          <span>Rev A</span>
+          <span><span class="status-badge">In progress</span></span>
+        </div>
+        <h1>High-Speed 3D Printing</h1>
+        <p class="lede">3D printing has been my rapid-prototyping workhorse across every project on this site &mdash; and its biggest bottleneck is time. So I built a custom FDM test platform with one purpose: find out how fast a printer can go before quality falls apart, and then push that limit further.</p>
+        <div class="tags" aria-label="Disciplines">
+          <span class="tag">Machine Design</span>
+          <span class="tag make">FDM Printing</span>
+          <span class="tag sim">Firmware Tuning</span>
+          <span class="tag test">Speed Benchmarks</span>
+        </div>
+      </div>
+    </header>
+
+    <section aria-labelledby="s1">
+      <div class="wrap">
+        <div class="dim-heading">
+          <span class="tick left" aria-hidden="true"></span>
+          <h2 class="label" id="s1">1 &mdash; The Test Platform</h2>
+          <span class="tick right" aria-hidden="true"></span>
+        </div>
+        <div class="reveal prose">
+          <!-- TODO(copy): Daniel — replace/expand with the platform's real specifics
+               (motion system, frame, hotend/extruder, firmware, electronics). -->
+          <p>Rather than tuning a stock machine, I designed and built a dedicated test platform &mdash; a printer meant to be taken apart, modified, and rebuilt as experiments demand. Building the platform myself means every variable in the speed equation is mine to change: the motion system, the extrusion path, the firmware limits, and the structure they all bolt to.</p>
+        </div>
+        <figure class="reveal">
+          <div class="media-frame" style="max-width: 480px; margin-inline: auto;">
+            <video controls preload="none" width="720" height="1280"
+                   poster="../assets/img/printing/test-platform-poster.webp">
+              <source src="../assets/video/printing/test-platform.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>Fig 1.0 &mdash; The custom FDM test platform, mid-print.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="s2">
+      <div class="wrap">
+        <div class="dim-heading">
+          <span class="tick left" aria-hidden="true"></span>
+          <h2 class="label" id="s2">2 &mdash; Chasing Speed</h2>
+          <span class="tick right" aria-hidden="true"></span>
+        </div>
+        <div class="reveal prose">
+          <!-- TODO(copy): Daniel — add current speed/quality results, what's been
+               tried, and what's next as the project progresses. -->
+          <p>High-speed printing is a chain of limits: accelerate too hard and the frame rings; extrude too fast and the hotend can't melt plastic quickly enough; cool too little and fast layers slump. The experiments on this platform work through those limits one at a time &mdash; measuring where quality breaks down and re-engineering the weakest link before going after the next one.</p>
+        </div>
+        <div class="callout progress reveal">
+          <span class="mono">Documentation lags the build</span>
+          <p>My priority so far has been getting the platform printing reliably, not filming along the way &mdash; so there aren't yet photos of the frame, wiring, or tuning process, or benchmark data from the speed tests. That documentation will land here as the project matures; for now, the video above is the platform actually running.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <nav class="project-nav" aria-label="Project navigation">
+        <a href="tvc-rockets.html">
+          <span class="pn-dir">&larr; Previous</span>
+          <span class="pn-title">Thrust Vector Control Rockets</span>
+        </a>
+        <a href="lathe-restoration.html" class="next">
+          <span class="pn-dir">Next &rarr;</span>
+          <span class="pn-title">Lathe Restoration</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer id="contact" class="titleblock">
+    <div class="wrap">
+      <div class="titleblock-grid">
+        <div class="tb-cell">
+          <span class="tb-label">Drawn by</span>
+          <span class="tb-value">DANIEL OTT</span>
+        </div>
+        <div class="tb-cell">
+          <span class="tb-label">Project</span>
+          <span class="tb-value">PRJ-004 &middot; HIGH-SPEED 3D PRINTING</span>
+        </div>
+        <div class="tb-cell">
+          <span class="tb-label">Contact</span>
+          <span class="tb-value">
+            <a href="mailto:dott@caltech.edu">DOTT@CALTECH.EDU</a>
+          </span>
+        </div>
+        <div class="tb-cell">
+          <span class="tb-label">Links</span>
+          <span class="tb-value tb-links">
+            <a href="https://www.linkedin.com/in/daniel-ott-aerospace" rel="me noopener" target="_blank">LINKEDIN</a>
+          </span>
+        </div>
+      </div>
+      <div class="tb-bottom">
+        <span>Scale 1:1 &middot; Units SI</span>
+        <span>Rev A &middot; Sheet 5 of 8</span>
+        <span>&copy; 2026 Daniel Ott</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

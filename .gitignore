@@ -1,0 +1,6 @@
+# Local AI tooling — not part of the site
+.claude/
+design-system/
+
+# Full-resolution media sources — only the optimized versions get deployed
+assets/img/heavy/

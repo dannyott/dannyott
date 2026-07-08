@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daniel Ott — Aerospace Engineering Portfolio</title>
+  <meta name="description" content="Portfolio of Daniel Ott, aerospace engineering student at Caltech. Morphing nose cone research (ISEF Grand Award), thrust vector control rockets, precision machining, and more.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 8 L28 16 L4 24 Z' fill='none' stroke='%231e5aa8' stroke-width='2'/%3E%3C/svg%3E">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1b2e" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Daniel Ott — Aerospace Engineering Portfolio">
+  <meta property="og:description" content="Portfolio of Daniel Ott, aerospace engineering student at Caltech. Morphing nose cone research (ISEF Grand Award), thrust vector control rockets, precision machining, and more.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dannyott.github.io/">
+  <meta property="og:image" content="https://dannyott.github.io/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Apply saved theme before first paint to avoid a flash */
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><b>OTT</b>&nbsp;/ PROJECT PORTFOLIO</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#press">Press</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+          <span>Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-label="Introduction">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">Aerospace Engineering &mdash; Caltech</p>
+          <h1>Daniel Ott</h1>
+          <p class="tagline">I design, build, and test the machines I imagine &mdash; from morphing nose cones proven in a wind tunnel to rockets that steer their own thrust.</p>
+          <div class="btn-row">
+            <a class="btn solid" href="projects/morphing-nose-cone.html">View Research</a>
+            <a class="btn" href="#projects">All projects</a>
+          </div>
+        </div>
+        <figure class="portrait">
+          <div class="portrait-frame">
+            <img src="assets/img/portrait.webp" alt="Portrait of Daniel Ott"
+                 style="--portrait-y: 40%; --portrait-x: 50%; --portrait-zoom: 1"
+                 width="900" height="1260" fetchpriority="high">
+          </div>
+          <figcaption>Fig 0.0 &mdash; Daniel Ott &middot; Engineer, builder, machinist</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="wrap">
+        <div class="dim-heading">
+          <span class="tick left" aria-hidden="true"></span>
+          <h2 class="label" id="about-heading">01 &mdash; About</h2>
+          <span class="tick right" aria-hidden="true"></span>
+        </div>
+        <div class="about-grid">
+          <div class="reveal">
+            <p>I'm an incoming aerospace engineering undergraduate at Caltech, and I spend all day, every day designing, building, and testing my own engineering projects. My work spans the full cycle: CFD simulation, CAD design, engineering drawings, machining, assembly, and physical testing.</p>
+            <p>My morphing nose cone research earned a <strong>4th place Grand Award at the 2025 International Science and Engineering Fair</strong> and was tested in the University of Wisconsin&ndash;Madison wind tunnel. Along the way I've collaborated with the engineers and machinists at Fastenal, built vacuum chamber hardware at NCD Technologies, taught myself to machine, and I'm currently restoring a 500-lb metal lathe and chasing high-speed FDM 3D printing.</p>
+          </div>
+          <figure class="reveal">
+            <div class="media-frame">
+              <!-- Looping section view of the morphing mechanism; main.js
+                   pauses autoplay for prefers-reduced-motion users -->
+              <video autoplay muted loop playsinline preload="metadata"
+                     width="1600" height="668" data-autoplay
+                     poster="assets/img/nose-cone/internal-poster.webp"
+                     aria-label="Looping animation: section view of the morphing nose cone mechanism extending">
+                <source src="assets/video/nose-cone/internal-mechanism.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption>Fig 0.1 &mdash; The morphing nose cone's cascading leadscrew drive, rendered in SolidWorks.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <!-- To add a new project: copy a card below, bump the PRJ number,
+         and create a matching page from projects/_template.html -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="wrap">
+        <div class="dim-heading">
+          <span class="tick left" aria-hidden="true"></span>
+          <h2 class="label" id="projects-heading">02 &mdash; Projects</h2>
+          <span class="tick right" aria-hidden="true"></span>
+        </div>
+
+        <div class="project-grid">
+
+          <a class="card card-featured reveal" href="projects/morphing-nose-cone.html">
+            <div class="card-media">
+              <!-- Plays on hover/keyboard focus (see main.js); shows the
+                   poster frame everywhere else, including touch devices -->
+              <video muted loop playsinline preload="none" data-hover-play
+                     width="810" height="1080"
+                     style="--crop-y: 50%;"
+                     poster="assets/img/nose-cone/prototype-poster.webp"
+                     aria-label="Timelapse of the machined morphing nose cone prototype extending and retracting">
+                <source src="assets/video/nose-cone/prototype-timelapse.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="prj">PRJ-001</span>
+                <span>2024&ndash;2025 &middot; <span class="status-badge award">ISEF Grand Award</span> <span class="status-badge ok">Complete</span></span>
+              </div>
+              <h3 class="card-title">Morphing Nose Cone</h3>
+              <p class="card-desc">A telescoping nose cone that changes shape in flight to cut drag across Mach 0.3&ndash;2.0. Nine months from CFD study to a 16-part machined aluminum prototype, wind-tunnel tested at UW&ndash;Madison and awarded 4th place in its category at ISEF 2025.</p>
+            </div>
+          </a>
+
+          <a class="card reveal" href="projects/ncd-technologies.html">
+            <div class="card-media">
+              <img src="assets/img/ncd/clamps.webp" alt="The finished vacuum chamber clamps at NCD Technologies"
+                   width="900" height="900" style="--crop-y: 0%" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="prj">PRJ-002</span>
+                <span>2025 &middot; <span class="status-badge ok">Complete</span></span>
+              </div>
+              <h3 class="card-title">NCD Technologies</h3>
+              <p class="card-desc">Precision vacuum chamber hardware. The clamps cut chamber pressure by 4.5&nbsp;mTorr, a rolling chamber, and a high-voltage enclosure were all designed, sourced, and machined by me.</p>
+            </div>
+          </a>
+
+          <a class="card reveal" href="projects/tvc-rockets.html">
+            <div class="card-media">
+              <video muted loop playsinline preload="none" data-hover-play
+                     width="810" height="1080"
+                     style="--crop-y: 42%;"
+                     poster="assets/img/tvc/first-firing-poster.webp"
+                     aria-label="First successful firing of the thrust vector control system">
+                <source src="assets\video\tvc\first-firing.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="prj">PRJ-003</span>
+                <span>2024 &middot; <span class="status-badge ok">Complete</span></span>
+              </div>
+              <h3 class="card-title">Thrust Vector Control Rockets</h3>
+              <p class="card-desc">A gimbaled rocket motor mount that steers thrust in real time — two design iterations, a custom ignition system, and a successful static firing on a homemade test stand.</p>
+            </div>
+          </a>
+
+          <a class="card reveal" href="projects/high-speed-3d-printing.html">
+            <div class="card-media">
+              <video muted loop playsinline preload="none" data-hover-play
+                     width="720" height="1080"
+                     style="--crop-y: 52%;"
+                     poster="assets/img/printing/test-platform-poster.webp"
+                     aria-label="The custom FDM test platform mid-print">
+                <source src="assets\video\printing\test-platform.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="prj">PRJ-004</span>
+                <span>2025 &middot; <span class="status-badge">In progress</span></span>
+              </div>
+              <h3 class="card-title">High-Speed 3D Printing</h3>
+              <p class="card-desc">A custom-built FDM test platform for chasing the limits of print speed — motion system, firmware, and extrusion experiments in pursuit of fast, high-quality parts.</p>
+            </div>
+          </a>
+
+          <a class="card reveal" href="projects/lathe-restoration.html">
+            <div class="card-media">
+              <img src="assets/img/lathe/table-frame.webp" alt="The finished structural table frame for the lathe restoration"
+                   width="900" height="900" style="--crop-y: 100%;" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="prj">PRJ-005</span>
+                <span>2025 &middot; <span class="status-badge">In progress</span></span>
+              </div>
+              <h3 class="card-title">Lathe Restoration</h3>
+              <p class="card-desc">Bringing a rough second-hand 500-lb metal lathe back to life — full teardown and cleaning, plus a custom heavy-duty table with an integrated coolant tank and a future CNC conversion.</p>
+            </div>
+          </a>
+
+          <!-- Under construction: not yet linked (see .card.wip in style.css) —
+               remove the "wip" class and swap this back to an <a href="projects/mach1-rc-plane.html">
+               once the page has enough content to be worth visiting. -->
+          <div class="card wip reveal" aria-disabled="true">
+            <div class="card-media">
+              <!-- TODO(media): assets/img/mach1/concept.webp -->
+              <div class="media-pending ar-16x9" data-kind="to be announced"></div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="prj">PRJ-006</span>
+                <span>Summer 2026 &middot; <span class="status-badge">In progress</span></span>
+              </div>
+              <h3 class="card-title">Mach 1 RC Plane</h3>
+              <p class="card-desc">A team of Caltech aerospace students are working to break the speed of sound with a radio-controlled plane to win the Boom Supersonic competition.</p>
+            </div>
+          </div>
+
+          <!-- Under construction: not yet linked, see note above. -->
+          <div class="card wip reveal" aria-disabled="true">
+            <div class="card-media">
+              <!-- TODO(media): assets/img/fsri/placeholder.webp -->
+              <div class="media-pending ar-16x9" data-kind="to be announced"></div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="prj">PRJ-007</span>
+                <span>2026 &middot; <span class="status-badge">Starting soon</span></span>
+              </div>
+              <h3 class="card-title">Wearable Biosensors</h3>
+              <p class="card-desc">Upcoming research with the Gao group at Caltech on wearable biosensors, through the First-Year Success Research Institute.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRESS ============ -->
+    <section id="press" aria-labelledby="press-heading">
+      <div class="wrap">
+        <div class="dim-heading">
+          <span class="tick left" aria-hidden="true"></span>
+          <h2 class="label" id="press-heading">03 &mdash; Press &amp; Links</h2>
+          <span class="tick right" aria-hidden="true"></span>
+        </div>
+        <div class="press-list reveal">
+          <a class="press-item" href="https://isef.net/project/etsd028-a-novel-morphing-nose-cone-mechanism" rel="noopener" target="_blank">
+            <span class="src">ISEF Project Website</span>
+            <span class="what">Abstract, project video, quad chart, and official award documentation.</span>
+          </a>
+          <a class="press-item" href="https://www.news8000.com/news/local-news/holmen-high-school-student-partners-with-fastenal/article_22c8523a-53f9-4989-a4b3-61d7dede0376.html" rel="noopener" target="_blank">
+            <span class="src">News8000 &mdash; La Crosse, WI</span>
+            <span class="what">Local news story and interview about the morphing nose cone.</span>
+          </a>
+          <a class="press-item" href="https://www.kttc.com/2025/07/03/student-wins-4th-place-international-science-fair-thanks-assistance-winona-company/" rel="noopener" target="_blank">
+            <span class="src">KTTC &mdash; Rochester, MN</span>
+            <span class="what">Regional news story and article.</span>
+          </a>
+          <a class="press-item" href="https://www.winonapost.com/community/fastenal-student-team-up-on-research-project/article_d8f0b36b-9861-427b-a5f6-f22e9eee05bb.html" rel="noopener" target="_blank">
+            <span class="src">Winona Post &mdash; Winona, MN</span>
+            <span class="what">News article from the paper near Fastenal's headquarters.</span>
+          </a>
+          <a class="press-item" href="https://www.gao.caltech.edu/" rel="noopener" target="_blank">
+            <span class="src">Gao Research Group</span>
+            <span class="what">The Caltech lab I'm joining for FSRI &mdash; wearable biosensors.</span>
+          </a>
+          <a class="press-item" href="https://www.caltech.edu/" rel="noopener" target="_blank">
+            <span class="src">Caltech</span>
+            <span class="what">The amazing research university and everything they do!</span>
+          </a>
+          <a class="press-item" href="https://github.com/dannyott" rel="noopener" target="_blank">
+            <span class="src">Github</span>
+            <span class="what">Most projects are private, however, the website source code is here.</span>
+          </a>
+          <a class="press-item" href="https://www.linkedin.com/in/daniel-ott-aerospace" rel="noopener" target="_blank">
+            <span class="src">LinkedIn</span>
+            <span class="what">More information about experience, education, and awards.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ TITLE-BLOCK FOOTER ============ -->
+  <footer id="contact" class="titleblock">
+    <div class="wrap">
+      <div class="titleblock-grid">
+        <div class="tb-cell">
+          <span class="tb-label">Drawn by</span>
+          <span class="tb-value">DANIEL OTT</span>
+        </div>
+        <div class="tb-cell">
+          <span class="tb-label">Program</span>
+          <span class="tb-value">AEROSPACE ENGINEERING, CALTECH</span>
+        </div>
+        <div class="tb-cell">
+          <span class="tb-label">Contact</span>
+          <span class="tb-value">
+            <a href="mailto:dott@caltech.edu">DOTT@CALTECH.EDU</a>
+          </span>
+        </div>
+      </div>
+      <div class="tb-bottom">
+        <span>Scale 1:1 &middot; Units SI</span>
+        <span>Rev A &middot; Sheet 1 of 8</span>
+        <span>&copy; 2026 Daniel Ott</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
